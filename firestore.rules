@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Chat messages collection
+    match /chats/{chatId} {
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isAuthenticated() &&
+                      request.auth.uid == request.resource.data.userId &&
+                      request.resource.data.keys().hasAll(['userId', 'userMessage', 'botResponse', 'timestamp']);
+      allow update, delete: if isOwner(resource.data.userId);
+    }
+
+    // Tasks collection
+    match /tasks/{taskId} {
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isAuthenticated() &&
+                      request.auth.uid == request.resource.data.userId &&
+                      request.resource.data.keys().hasAll(['userId', 'title', 'completed', 'timestamp']);
+      allow update: if isOwner(resource.data.userId);
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // User profiles (optional - for future use)
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+
+    // Learning progress (optional - for future use)
+    match /progress/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Default: deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

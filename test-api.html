@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini API Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #4285f4;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #357ae8;
+        }
+        #response {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .key-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .loading {
+            display: none;
+            color: #666;
+            margin: 10px 0;
+        }
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 Gemini API Key Tester</h1>
+
+        <div class="key-info">
+            <strong>API Key:</strong> AIzaSyBwd3RgpyiG1YNrahhj6i39pTwYKAPPwVU<br>
+            <strong>Endpoint:</strong> gemini-2.0-flash-exp
+        </div>
+
+        <div class="info">
+            <strong>ℹ️ Instructions:</strong> Click the button below to test if your Gemini API key is working correctly.
+        </div>
+
+        <button onclick="testAPI()">Test API Key</button>
+        <button onclick="clearResults()">Clear Results</button>
+
+        <div class="loading" id="loading">
+            ⏳ Testing API key... Please wait...
+        </div>
+
+        <div id="status"></div>
+        <div id="response"></div>
+    </div>
+
+    <script>
+        const API_KEY = 'AIzaSyBwd3RgpyiG1YNrahhj6i39pTwYKAPPwVU';
+        const ENDPOINT = 'https://generativelanguage.googleapis.com/v1/models/gemini-2.0-flash-exp:generateContent';
+
+        async function testAPI() {
+            const statusDiv = document.getElementById('status');
+            const responseDiv = document.getElementById('response');
+            const loadingDiv = document.getElementById('loading');
+
+            // Clear previous results
+            statusDiv.innerHTML = '';
+            responseDiv.innerHTML = '';
+            loadingDiv.classList.add('active');
+
+            try {
+                console.log('Testing API key...');
+                console.log('Endpoint:', ENDPOINT);
+
+                const requestBody = {
+                    contents: [{
+                        parts: [{
+                            text: 'Explain photosynthesis in simple terms for a Ghanaian student studying the GES curriculum.'
+                        }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.7,
+                        topK: 40,
+                        topP: 0.95,
+                        maxOutputTokens: 1024,
+                    }
+                };
+
+                console.log('Request body:', requestBody);
+
+                const response = await fetch(`${ENDPOINT}?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response ok:', response.ok);
+
+                const data = await response.json();
+                console.log('Full response:', data);
+
+                loadingDiv.classList.remove('active');
+
+                if (!response.ok) {
+                    throw new Error(JSON.stringify(data.error || data, null, 2));
+                }
+
+                if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+                    const aiResponse = data.candidates[0].content.parts[0].text;
+
+                    statusDiv.innerHTML = `
+                        <div class="success">
+                            ✅ SUCCESS! Your API key is working correctly!
+                        </div>
+                    `;
+
+                    responseDiv.innerHTML = `
+<strong>📝 AI Response:</strong>
+${aiResponse}
+
+<strong>🔧 Technical Details:</strong>
+Status Code: ${response.status}
+Response Time: ${new Date().toLocaleTimeString()}
+Model: gemini-2.0-flash-exp
+                    `;
+
+                    console.log('✓ API test successful!');
+                } else {
+                    throw new Error('Invalid response format: ' + JSON.stringify(data, null, 2));
+                }
+
+            } catch (error) {
+                loadingDiv.classList.remove('active');
+                console.error('API test failed:', error);
+
+                statusDiv.innerHTML = `
+                    <div class="error">
+                        ❌ ERROR! API test failed.
+                    </div>
+                `;
+
+                responseDiv.innerHTML = `
+<strong>🚨 Error Details:</strong>
+${error.message}
+
+<strong>💡 Common Solutions:</strong>
+
+1. If error code 400: API key is invalid
+   → Get new key from: https://makersuite.google.com/app/apikey
+
+2. If error code 403: API key is restricted
+   → Check restrictions in Google Cloud Console
+   → Allow "Generative Language API"
+
+3. If error code 429: Rate limit exceeded
+   → Wait 1-2 minutes
+   → Free tier: 60 requests/minute
+
+4. If "Failed to fetch": Network issue
+   → Check internet connection
+   → Check firewall/proxy settings
+
+5. If CORS error: Browser security
+   → Use the actual app (index.html)
+   → Or test from same domain
+                `;
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('status').innerHTML = '';
+            document.getElementById('response').innerHTML = '';
+            document.getElementById('loading').classList.remove('active');
+            console.clear();
+        }
+
+        // Auto-run test on page load (optional)
+        // window.onload = testAPI;
+    </script>
+</body>
+</html>

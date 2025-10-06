@@ -1,0 +1,125 @@
+Here’s a **comprehensive prompt** you can use to generate or guide the development of **Sua Pa AI** — your lightweight multifunctional educational assistant built with HTML, Tailwind CSS, Vanilla JavaScript, and Firebase:
+
+---
+
+### 💡 **Prompt: Build Sua Pa AI**
+
+**Goal:**
+Develop **Sua Pa AI**, a **lightweight multifunctional educational AI assistant** designed to help **students in Ghana** using the **Ghana Education Service (GES) curriculum context**. The system should be **web-based**, **responsive**, and **fast**, running on **HTML, Tailwind CSS, Vanilla JavaScript**, and **Firebase** for authentication, storage, and data management.
+
+---
+
+### 🧠 **Core Components**
+
+#### 1. **Authentication System**
+
+* Use Firebase Authentication (Email/Password, Google sign-in).
+* After login, redirect users to a personalized **dashboard**.
+* Include password reset, profile management, and logout options.
+
+#### 2. **Dashboard**
+
+* Minimalist UI using Tailwind CSS.
+* Sections for:
+
+  * **Bot** – Conversational AI interface.
+  * **Copilot** – Task assistant (note-taking, reminders, calendar integration).
+  * **Companion** – Academic support tools (assignments, content writing, explanations, adaptive learning, subject references).
+* Include quick access cards or buttons to open each feature.
+
+#### 3. **Bot (Conversational AI)**
+
+* Interactive chat interface with message bubbles and scrollable conversation area.
+* Handle natural questions and provide contextual answers based on the Ghanaian curriculum.
+* Save user chat history in Firebase Firestore for future reference.
+
+#### 4. **Copilot (Task Handler)**
+
+* Allow users to:
+
+  * Create and manage task lists (assignments, study goals, etc.).
+  * Set deadlines and get notifications/reminders using Firebase.
+  * Optionally integrate a small localStorage cache for offline functionality.
+
+#### 5. **Companion (Learning Assistant)**
+
+* Sub-features:
+
+  * **Assignment Helper** – Generate outlines or ideas based on prompts.
+  * **Content Writer** – Create structured study notes, essays, or lesson summaries.
+  * **Explanatory Tool** – Break down complex concepts by topic or subject.
+  * **Adaptive Learning** – Track student performance and suggest learning paths.
+  * **Subject Reference** – Provide definitions, summaries, and references aligned with GES subjects (Math, Science, English, Social Studies, etc.).
+
+---
+
+### ⚙️ **Technical Requirements**
+
+* **Frontend:** HTML, Tailwind CSS, Vanilla JavaScript (no heavy frameworks).
+* **Backend/Database:** Firebase (Auth, Firestore, Hosting, Functions).
+* **AI Integration:**
+
+  * Connect to an AI API endpoint (e.g., OpenAI or a fine-tuned model) for natural language responses.
+  * Use lightweight fetch requests and async/await functions.
+* **Design Guidelines:**
+
+  * Modern, mobile-first UI.
+  * Soft gradients, rounded corners, readable fonts.
+  * Dark/light mode toggle.
+
+---
+
+### 🧩 **Feature Management**
+
+* Implement modular JS structure:
+
+  * `auth.js` – authentication logic
+  * `dashboard.js` – UI rendering and navigation
+  * `bot.js` – chat interactions
+  * `copilot.js` – task management
+  * `companion.js` – academic assistance functions
+  * `firebase.js` – Firebase configuration
+* Use localStorage for caching user sessions and preferences.
+
+---
+
+### 🎯 **Development Goals**
+
+1. Lightweight, fast-loading web app.
+2. Works across mobile and desktop.
+3. Integrates Ghanaian educational context.
+4. Modular and scalable for future updates (e.g., voice chat, analytics).
+
+---
+
+### 🧰 **Deliverables**
+
+* Fully functional prototype hosted on Firebase Hosting.
+* Clean folder structure:
+
+  ```
+  /sua-pa-ai
+    ├── index.html
+    ├── /css (Tailwind)
+    ├── /js
+    │    ├── auth.js
+    │    ├── dashboard.js
+    │    ├── bot.js
+    │    ├── copilot.js
+    │    ├── companion.js
+    │    └── firebase.js
+    └── /assets
+  ```
+* Include documentation (`README.md`) describing installation, setup, and usage.
+
+---
+
+### 🧠 **Prompt Summary**
+
+> Build a **lightweight multifunctional educational AI assistant** called **Sua Pa AI** using **HTML, Tailwind CSS, Vanilla JS, and Firebase**.
+> The app should feature **authentication, a user dashboard, a conversational AI bot, a task-handling copilot, and a learning companion** supporting Ghanaian curriculum subjects.
+> The system must be **modular, fast, responsive, and education-focused**, with Firebase managing users, data, and hosting.
+
+---
+
+Would you like me to extend this prompt into a **developer specification document (tech spec)** for your team to follow step-by-step (with file structure, Firebase setup, and feature breakdown)?
